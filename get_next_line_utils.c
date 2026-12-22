@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ral-saye <ral-saye@student.42beirut.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/22 13:31:22 by ral-saye          #+#    #+#             */
+/*   Updated: 2026/12/22 13:31:49 by ral-saye         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 size_t	ft_strlen(char *s)
@@ -40,9 +52,9 @@ char	*ft_strjoin(char *s1, char *s2)
 	if (!new)
 		return (NULL);
     int i = 0;
-    while(s[i])
+    while(s1[i])
     {
-        new[i] = s[i];
+        new[i] = s1[i];
         i++;
     }
     int j = 0;
