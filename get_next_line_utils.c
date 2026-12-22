@@ -21,11 +21,11 @@ char    *ft_strchr(char *s, int c)
     while (s[i])
 	{
 		if (s[i] == (unsigned char)c)
-			return (&s1[i]);
+			return (&s[i]);
 		i++;
 	}
 	if ((unsigned char)c == '\0')
-		return (&s1[i]);
+		return (&s[i]);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
@@ -80,11 +80,4 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	}
 	substr[j] = '\0';
 	return (substr);
-}
-
-char *free_both(char *a, char *b)
-{
-    free(a);
-    free(b);
-    return (NULL);
 }

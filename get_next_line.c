@@ -63,5 +63,16 @@ char *update_saved(char *saved)
 
 char *get_next_line(int fd)
 {
-    
+    static char *saved;
+    char *line;
+    if (fd < 0 || BUFFER_SIZE <=0)
+        return (NULL);
+    saved = read_and_store(fd, saved);
+    if (!saved)
+        return (NULL);
+    line = extract_line(saved);
+    if (!line)
+        return (NULL);
+    saved = update_saved(saved);
+    return (line);
 }
