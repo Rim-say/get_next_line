@@ -103,6 +103,5 @@ They helped with:
 - Explaining file descriptors, static variables, and dynamic memory allocation.
 - Understanding the reading, storing, extracting, and updating algorithm.
 - Identifying and debugging errors in the implementation.
-- Reviewing the logic of helper functions and memory management.
 
 The implementation was developed and tested by the student, with AI assistance used to clarify concepts and troubleshoot problems.
