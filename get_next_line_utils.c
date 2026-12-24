@@ -6,7 +6,7 @@
 /*   By: ral-saye <ral-saye@student.42beirut.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:31:22 by ral-saye          #+#    #+#             */
-/*   Updated: 2026/12/22 13:43:21 by ral-saye         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:54:04 by ral-saye         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,25 +39,23 @@ char	*ft_strchr(char *s, int c)
 	}
 	if ((unsigned char)c == '\0')
 		return (&s[i]);
+	return (NULL);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
 {
-	size_t	len1;
-	size_t	len2;
 	char	*new;
 	int		i;
 	int		j;
 
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	new = malloc((len1 + len2) * sizeof(char) + 1);
+	new = malloc((ft_strlen(s1) + ft_strlen(s2)) * sizeof(char) + 1);
 	if (!new)
 		return (NULL);
 	i = 0;
-	while (s1[i++])
+	while (s1 && s1[i])
 	{
 		new[i] = s1[i];
+		i++;
 	}
 	j = 0;
 	while (s2[j])

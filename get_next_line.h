@@ -6,7 +6,7 @@
 /*   By: ral-saye <ral-saye@student.42beirut.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:31:14 by ral-saye          #+#    #+#             */
-/*   Updated: 2026/12/22 13:42:16 by ral-saye         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:26:47 by ral-saye         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,6 @@ char	*free_both(char *a, char *b);
 char	*ft_strchr(char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_substr(char *s, unsigned int start, size_t len);
+char	*get_next_line(int fd);
+
 #endif

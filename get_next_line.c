@@ -6,7 +6,7 @@
 /*   By: ral-saye <ral-saye@student.42beirut.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:31:28 by ral-saye          #+#    #+#             */
-/*   Updated: 2026/12/22 13:42:02 by ral-saye         ###   ########.fr       */
+/*   Updated: 2026/12/24 17:13:28 by ral-saye         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ static char	*read_and_store(int fd, char *saved)
 		n = read(fd, temp, BUFFER_SIZE);
 		if (n == -1)
 			return (free_both(saved, temp));
+		if (n == 0)
+			break ;
 		temp[n] = '\0';
 		saved = join_and_free(saved, temp);
 		if (!saved)
@@ -46,8 +48,7 @@ static char	*read_and_store(int fd, char *saved)
 
 char	*extract_line(char *saved)
 {
-	int		i;
-	char	*new;
+	int	i;
 
 	i = 0;
 	while (saved[i] && saved[i] != '\n')
@@ -57,17 +58,13 @@ char	*extract_line(char *saved)
 
 char	*update_saved(char *saved)
 {
+	char	*nl;
 	char	*new;
 
-	if (!ft_strchr(saved, '\n'))
-	{
-		free(saved);
-		return (NULL);
-	}
-	new = ft_substr(saved, ft_strchr(saved, '\n') - saved + 1,
-			ft_strlen(saved));
-	if (!new)
-		return (NULL);
+	nl = ft_strchr(saved, '\n');
+	new = NULL;
+	if (nl && nl[1])
+		new = ft_substr(saved, nl - saved + 1, ft_strlen(nl + 1));
 	free(saved);
 	return (new);
 }
@@ -84,7 +81,11 @@ char	*get_next_line(int fd)
 		return (NULL);
 	line = extract_line(saved);
 	if (!line)
+	{
+		free(saved);
+		saved = NULL;
 		return (NULL);
+	}
 	saved = update_saved(saved);
 	return (line);
 }
